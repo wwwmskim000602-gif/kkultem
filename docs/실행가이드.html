@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍯 꿀템 리스트 — 처음부터 끝까지 실행 가이드</title>
+<style>
+  :root{--honey:#F5A623;--honey2:#FFC93C;--dark:#2B2118;--bg:#FFFDF7;--line:#EFE3C8;--blue:#3182F6;--red:#E5484D;--green:#1F9D55;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:var(--bg);color:var(--dark);line-height:1.7;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px 80px;}
+  header{text-align:center;padding:40px 0 10px;}
+  header h1{font-size:30px;letter-spacing:-.5px;}
+  header .sub{color:#8a7a63;margin-top:8px;font-size:15px;}
+  .toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:26px 0;}
+  .toc h3{font-size:14px;color:#8a7a63;margin-bottom:10px;font-weight:700;}
+  .toc a{display:block;color:var(--dark);text-decoration:none;padding:5px 0;border-bottom:1px dashed #f0e8d6;font-size:15px;}
+  .toc a:last-child{border-bottom:none;}
+  .toc a:hover{color:var(--honey);}
+  .toc .badge{font-size:12px;color:#a99;float:right;font-weight:600;}
+  section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 26px 30px;margin:22px 0;box-shadow:0 1px 6px rgba(43,33,24,.04);}
+  h2{font-size:22px;margin-bottom:4px;display:flex;align-items:center;gap:10px;}
+  h2 .n{background:var(--dark);color:#fff;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .meta{font-size:13px;color:#8a7a63;margin:6px 0 18px 44px;}
+  h3{font-size:17px;margin:20px 0 8px;}
+  p{margin:8px 0;}
+  ol.steps{list-style:none;counter-reset:s;margin:12px 0;}
+  ol.steps>li{counter-increment:s;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid #f5efe0;}
+  ol.steps>li:last-child{border-bottom:none;}
+  ol.steps>li::before{content:counter(s);position:absolute;left:0;top:11px;background:var(--honey2);color:var(--dark);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+  a.link{color:var(--blue);text-decoration:none;font-weight:600;border-bottom:1px solid #cfe0ff;}
+  a.link:hover{background:#eef4ff;}
+  code{background:#f4ede0;padding:2px 7px;border-radius:6px;font-family:'SF Mono',Consolas,monospace;font-size:13.5px;color:#8a4b00;word-break:break-all;}
+  pre{background:var(--dark);color:#ffe;padding:14px 16px;border-radius:10px;overflow-x:auto;font-family:'SF Mono',Consolas,monospace;font-size:13px;margin:10px 0;line-height:1.5;}
+  .box{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14.5px;}
+  .tip{background:#EAF7EE;border:1px solid #BFE6CB;}
+  .warn{background:#FFF3F3;border:1px solid #F5C6C7;}
+  .info{background:#FFF8E8;border:1px solid #F0DFA8;}
+  .box b{display:block;margin-bottom:3px;}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;}
+  th{background:#FBF4E4;font-weight:700;}
+  .kv{font-family:'SF Mono',Consolas,monospace;font-size:13px;color:#8a4b00;}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;color:#fff;}
+  .p-easy{background:var(--green);}.p-mid{background:var(--honey);}.p-hard{background:var(--red);}
+  .foot{text-align:center;color:#b3a58c;font-size:13px;margin-top:30px;}
+  .chk{list-style:none;margin:10px 0;}
+  .chk li{padding:6px 0 6px 30px;position:relative;}
+  .chk li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🍯 꿀템 리스트 실행 가이드</h1>
+  <div class="sub">스레드 특가 글 → 카톡방 유입 → 쿠팡·토스 수익화<br>개발 몰라도 순서대로만 따라 하면 됩니다. 하나도 생략 안 했어요.</div>
+</header>
+
+<div class="toc">
+  <h3>전체 순서 (위에서 아래로)</h3>
+  <a href="#s0">0. 지금 당장 0원으로 시작하기 <span class="badge">오늘 · 10분</span></a>
+  <a href="#s1">1. 쿠팡 파트너스 최종승인 + API 키 <span class="badge">난이도 하</span></a>
+  <a href="#s2">2. 스레드(Threads) 자동게시 연동 <span class="badge">난이도 중 · 30분</span></a>
+  <a href="#s3">3. GitHub에 올려 자동 실행 켜기 <span class="badge">난이도 중 · 30분</span></a>
+  <a href="#s4">4. 카톡 오픈채팅방 만들기 <span class="badge">10분</span></a>
+  <a href="#s5">5. 토스쇼핑 쉐어링크 신청 <span class="badge">난이도 하</span></a>
+  <a href="#s6">6. 카톡 완전자동 봇 (공기계) <span class="badge">난이도 상</span></a>
+  <a href="#s7">7. 계속 돌리기 (토큰 갱신·규정) <span class="badge">중요</span></a>
+</div>
+
+<div class="box info">
+<b>먼저 큰 그림 한 줄</b>
+① 특가를 모아서 → ② 쿠팡·토스 <b>돈 되는 링크</b>로 바꾸고 → ③ 스레드에 <b>자동으로 글</b>이 올라가고 → ④ 그 글을 본 사람이 <b>카톡방</b>으로 들어오면 → ⑤ 카톡방에 특가 링크가 <b>자동으로</b> 떠서 수익이 납니다. 아래 0번은 이 모든 게 준비되기 전에도 오늘 바로 돈 벌 수 있는 방법이에요.
+</div>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2><span class="n">0</span> 지금 당장 0원으로 시작하기</h2>
+  <div class="meta"><span class="pill p-easy">난이도 하</span> · 준비물 없음 · 오늘부터</div>
+  <p>복잡한 세팅(1~6번)을 하기 전에, <b>매일 아침 8시</b>에 제가 오늘의 특가를 모아서 <b>스레드용 글 + 카톡방용 메시지</b>를 만들어 이 대화로 보내드리도록 이미 예약해 놨습니다. 세팅이 하나도 안 돼 있어도 내일 아침부터 옵니다.</p>
+  <ol class="steps">
+    <li>내일 아침, 이 대화에 도착한 "오늘의 특가" 글을 확인합니다.</li>
+    <li>스레드 글은 <b>복사해서 스레드 앱에 붙여넣기</b> → 게시.</li>
+    <li>쿠팡 딜이면 <a class="link" href="https://partners.coupang.com" target="_blank">쿠팡 파트너스</a>에서 그 상품 링크를 만들어(아래 1번 참고) 스레드 <b>첫 댓글</b>에 붙입니다.</li>
+    <li>카톡 메시지는 <b>복사해서 오픈채팅방</b>(아래 4번)에 붙여넣기.</li>
+  </ol>
+  <div class="box tip"><b>왜 이걸 먼저 하나요?</b> "완전 자동"까지는 며칠 걸립니다. 그 사이에도 손으로 복붙만 하면 바로 수익이 나기 때문에, 감을 익히면서 돈도 버는 게 이득이에요. 익숙해지면 1~6번으로 손을 뗍니다.</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="n">1</span> 쿠팡 파트너스 최종승인 + API 키</h2>
+  <div class="meta"><span class="pill p-easy">난이도 하</span> · <a class="link" href="https://partners.coupang.com" target="_blank">partners.coupang.com</a></div>
+
+  <div class="box warn"><b>⚠️ 꼭 아셔야 할 함정</b>
+  쿠팡 파트너스 <b>API 키</b>(자동 링크 생성용)는 <b>"최종 승인"</b>된 계정만 발급됩니다. 최종 승인 조건은 <b>누적 판매금액 15만원 이상</b>이에요. 아직 15만원을 못 넘겼다면 API는 잠겨 있습니다. — <b>괜찮아요.</b> 그때까진 아래 "수동 링크"로 하면 되고(그것도 수익 100% 인정), 자동화의 스레드·카톡 부분은 API 없이도 다 돌아갑니다.</div>
+
+  <h3>A. 최종 승인받기 (15만원 미달이면)</h3>
+  <ol class="steps">
+    <li><a class="link" href="https://partners.coupang.com" target="_blank">partners.coupang.com</a> 로그인.</li>
+    <li>0번 방식으로 링크를 만들어 스레드·블로그에 꾸준히 올려 <b>누적 판매 15만원</b>을 채웁니다.</li>
+    <li>15만원을 넘으면 파트너스 <b>공지</b>에 최종승인 안내가 뜹니다. 안내대로 <b>배너 + 대가성 문구가 보이는 화면 캡처</b>를 제출합니다.</li>
+    <li>승인 메일이 오면 완료.</li>
+  </ol>
+
+  <h3>B. API 키 복사 (최종 승인 후)</h3>
+  <ol class="steps">
+    <li>파트너스 접속 → 우측 상단 <b>내 계정 → 내 정보 관리</b>.</li>
+    <li><b>"API 키 발급/생성"</b> 버튼이 활성화돼 있음 → 클릭.</li>
+    <li><span class="kv">Access Key</span> 와 <span class="kv">Secret Key</span> 두 개가 나옵니다. <b>메모장에 복사</b>해 두세요. (3번에서 GitHub에 넣습니다. 절대 남에게 공개 금지)</li>
+  </ol>
+
+  <h3>C. 수동 링크 만드는 법 (API 없을 때 / 지금 당장)</h3>
+  <ol class="steps">
+    <li>쿠팡 앱/웹에서 팔고 싶은 상품 페이지의 URL을 복사.</li>
+    <li>파트너스 → <b>링크 생성</b> 메뉴에 붙여넣기 → <b>내 추적 링크</b>(<code>link.coupang.com/...</code>)가 나옵니다.</li>
+    <li>이 링크를 스레드 첫 댓글·카톡방에 붙이면 됩니다. (이 링크로 팔리면 수익 인정)</li>
+  </ol>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="n">2</span> 스레드(Threads) 자동게시 연동</h2>
+  <div class="meta"><span class="pill p-mid">난이도 중</span> · 최초 1회 약 30분 · <a class="link" href="https://developers.facebook.com" target="_blank">developers.facebook.com</a></div>
+  <p>스레드 <b>공식 API</b>는 무료입니다. 내 계정만 쓰는 구조라 <b>앱 심사도 필요 없어요</b>. 아래는 토큰(=자동게시 열쇠) 발급 과정입니다.</p>
+  <ol class="steps">
+    <li><a class="link" href="https://developers.facebook.com" target="_blank">developers.facebook.com</a> 접속 → 내 페이스북 계정으로 로그인 → 우측 상단 <b>My Apps</b>.</li>
+    <li><b>Create App(앱 만들기)</b> → 사용 사례에서 <b>"Access the Threads API"</b> 선택 → 앱 이름 아무거나(예: kkultem) → 생성.</li>
+    <li>왼쪽 메뉴 <b>App roles → Roles</b> → <b>Add People</b> → 역할 <b>Threads Tester</b> 선택 → 내 스레드 사용자명 입력 → 초대.</li>
+    <li>스레드 앱(휴대폰) → <b>설정 → 계정 → 웹사이트 권한(Website permissions)</b> → 방금 초대 <b>수락</b>.</li>
+    <li>개발자 사이트로 돌아와 <b>Use cases → "Access the Threads API" → Settings(Customize)</b> 이동.</li>
+    <li>권한 <b>threads_basic</b> 과 <b>threads_content_publish</b> 를 추가(Add)합니다.</li>
+    <li>같은 화면의 <b>User token generator</b>에서 내 계정 옆 <b>Generate token</b> → 뜨는 창에서 <b>수락</b> → <b>토큰 문자열</b>이 나옵니다. 복사.</li>
+    <li>이 토큰을 <b>60일짜리 장기 토큰</b>으로 바꿉니다. (3번 세팅 후) 컴퓨터에서 아래 한 줄 실행:
+      <pre>python src/post_threads.py exchange &lt;방금토큰&gt; &lt;Threads앱시크릿&gt;</pre>
+      <span style="font-size:13px;color:#8a7a63;">※ 앱 시크릿은 개발자사이트 <b>App settings → Basic</b>의 <b>Threads App secret</b>. 이미 60일 토큰이면 이 단계는 건너뛰어도 됩니다.</span>
+    </li>
+    <li>연동 확인:
+      <pre>python src/post_threads.py whoami</pre>
+      내 계정 아이디가 나오면 성공! 이 토큰을 3번에서 GitHub에 넣습니다.</li>
+  </ol>
+  <div class="box info"><b>참고 자료</b> 그림과 함께 보고 싶으면: <a class="link" href="https://note.com/youpapalife/n/ne22b0e34ad1a?hl=en" target="_blank">Threads API 발급 30분 완전판(영문/이미지)</a>, <a class="link" href="https://postproxy.dev/blog/how-to-post-to-threads-via-api/" target="_blank">Threads API 개발자 가이드</a>.</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="n">3</span> GitHub에 올려 "자동 실행" 켜기</h2>
+  <div class="meta"><span class="pill p-mid">난이도 중</span> · 약 30분 · 서버 비용 0원 · <a class="link" href="https://github.com" target="_blank">github.com</a></div>
+  <p>여기가 심장입니다. 코드를 GitHub에 올려두면 GitHub가 <b>하루 3번(아침·점심·저녁) 자동으로</b> 특가를 모아 스레드에 글을 올리고 카톡봇용 데이터를 갱신합니다. 내 컴퓨터를 켜 둘 필요 없어요.</p>
+  <ol class="steps">
+    <li><a class="link" href="https://github.com/join" target="_blank">github.com</a> 회원가입(무료).</li>
+    <li>우측 상단 <b>+ → New repository</b> → 이름 <code>kkultem</code> → <b>Public</b> 선택 → Create.
+      <div class="box tip" style="margin-top:8px"><b>Public이어도 안전합니다.</b> 비밀번호·토큰은 파일이 아니라 아래 5)의 <b>Secrets</b>라는 금고에만 들어갑니다. 코드 파일에는 비밀이 하나도 없어요. (Public이라야 무료로 자동실행 + 카톡봇 피드가 됩니다)</div>
+    </li>
+    <li>제가 드린 <b>kkultem-automation.zip</b>의 압축을 풀고, 저장소 페이지의 <b>Add file → Upload files</b>에 폴더 안 내용물을 <b>전부 끌어다 놓기</b> → 아래 <b>Commit changes</b>.</li>
+    <li>상단 <b>Settings → Pages</b> → Source를 <b>Deploy from a branch</b>, 브랜치 <b>main</b>, 폴더 <b>/docs</b> → Save.
+      <br><span style="font-size:13px;color:#8a7a63;">→ 1~2분 뒤 <code>https://내아이디.github.io/kkultem/</code> 이 "꿀템 리스트 랜딩페이지"가 됩니다. 카톡봇이 읽는 특가 파일도 여기서 제공됩니다.</span></li>
+    <li>상단 <b>Settings → Secrets and variables → Actions → New repository secret</b>. 아래를 하나씩 등록:
+      <table>
+        <tr><th>Name (이름)</th><th>Secret (값)</th><th>필수</th></tr>
+        <tr><td class="kv">COUPANG_ACCESS_KEY</td><td>1번의 Access Key</td><td>✅*</td></tr>
+        <tr><td class="kv">COUPANG_SECRET_KEY</td><td>1번의 Secret Key</td><td>✅*</td></tr>
+        <tr><td class="kv">COUPANG_SUB_ID</td><td><code>threads</code> (아무 구분값)</td><td>선택</td></tr>
+        <tr><td class="kv">THREADS_ACCESS_TOKEN</td><td>2번의 60일 토큰</td><td>✅</td></tr>
+        <tr><td class="kv">OPENCHAT_URL</td><td>4번의 오픈채팅방 링크</td><td>✅</td></tr>
+        <tr><td class="kv">ANTHROPIC_API_KEY</td><td>글 자동 다듬기용(선택)</td><td>선택</td></tr>
+      </table>
+      <span style="font-size:13px;color:#8a7a63;">* 쿠팡 키는 최종승인(1번) 후 등록. 아직 없으면 비워두고 나머지만 등록해도 스레드·토스는 돌아갑니다.</span>
+    </li>
+    <li>상단 <b>Actions</b> 탭 → 좌측 <b>deal-pipeline</b> → 우측 <b>Run workflow</b> 버튼으로 <b>수동 1회 실행</b> → 초록 체크가 뜨면 성공. 이때부터 하루 3번 자동으로 돕니다.</li>
+  </ol>
+  <div class="box info"><b>내 컴퓨터에서 미리 테스트하고 싶다면</b><pre>python src/main.py --dry-run</pre>실제 게시 없이 글만 만들어 <code>docs/feed.json</code>에 저장합니다.</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="n">4</span> 카톡 오픈채팅방 만들기</h2>
+  <div class="meta"><span class="pill p-easy">난이도 하</span> · 10분</div>
+  <ol class="steps">
+    <li>카톡 → 채팅 탭 → 우측 상단 <b>말풍선(+) → 오픈채팅 → 그룹 채팅방</b> 만들기.</li>
+    <li>방 이름 예: <b>꿀템 리스트 🍯 실시간 특가방</b>. 프로필 사진은 제가 드린 <b>흰 배경 꿀벌 이미지</b>로 설정.</li>
+    <li>방 설정에서 <b>참여 링크</b>를 복사 → 이게 <span class="kv">OPENCHAT_URL</span>(3번 Secret) 이자 스레드 프로필/글에 넣을 링크입니다.</li>
+    <li>스레드 <b>프로필 소개</b>에 이 링크를 넣어, 글을 본 사람이 방으로 들어오게 합니다.</li>
+  </ol>
+  <div class="box tip"><b>방장봇도 켜두세요</b> 방 우측 상단 메뉴 → <b>방장봇 활성화</b> → <b>환영 메시지</b>에 "특가는 매일 아침/점심/저녁 올라와요. 링크 클릭 시 수수료를 제공받을 수 있습니다" 넣으면, 새로 들어온 사람에게 자동 인사 + 대가성 고지가 됩니다.</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="n">5</span> 토스쇼핑 쉐어링크 신청 (수수료 10%)</h2>
+  <div class="meta"><span class="pill p-easy">난이도 하</span> · 승인 3~5일</div>
+  <p>토스쇼핑은 쿠팡보다 수수료가 높습니다(<b>매출의 10%</b>, 정산도 빠름). 링크 발급 API는 없어서 <b>토스 앱에서 버튼으로</b> 만듭니다(건당 30초).</p>
+  <ol class="steps">
+    <li>인스타그램에서 <b>토스쇼핑 공식 계정</b>을 찾아 프로필의 <b>쉐어링크 신청폼</b>으로 신청. (또는 <a class="link" href="https://support.toss.im/faq/4713" target="_blank">토스 고객센터 문의</a>)</li>
+    <li>운영 중인 채널(스레드/블로그/인스타)과 팔로워/방문자 수를 적어 제출. <b>팔로워 적어도 신청 가능.</b></li>
+    <li><b>3~5일</b> 내 승인 → 토스 앱에 <b>'쉐어링크 만들기'</b>가 열립니다.</li>
+    <li>토스 앱 <b>쇼핑</b> 탭 → 상품 선택 → 상세페이지 <b>우측 상단 공유</b> → <b>'나만의 쉐어링크 만들기'</b> → 링크 복사.</li>
+    <li>이 링크를 스레드 첫 댓글·카톡방에 붙이면 끝. (아침 브리핑에서 토스 딜은 "쉐어링크 발급 필요"로 표시해 드립니다)</li>
+  </ol>
+  <div class="box info"><b>참고</b> <a class="link" href="https://sharelink-docs.toss.im/" target="_blank">토스쇼핑 쉐어링크 공식 문서</a>, <a class="link" href="https://choojongbum.com/%ED%86%A0%EC%8A%A4%EC%87%BC%ED%95%91-%EC%89%90%EC%96%B4%EB%A7%81%ED%81%AC-%EC%8B%A0%EC%B2%AD%EB%B0%A9%EB%B2%95%EA%B3%BC-%EC%82%AC%EC%9A%A9%EB%B0%A9%EB%B2%95-%EC%99%84%EC%A0%84%EC%A0%95%EB%B3%B5/" target="_blank">신청·사용법 정리 글</a>.</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="n">6</span> 카톡 완전자동 봇 (공기계)</h2>
+  <div class="meta"><span class="pill p-hard">난이도 상</span> · 공기계 1대 필요 · 카톡방 자동 전송</div>
+  <div class="box warn"><b>⚠️ 반드시 읽기</b> 카톡 오픈채팅방에 "먼저 말 거는" 공식 API는 없습니다. 완전자동은 <b>비공식 방식</b>이라 카카오 정책 위반 소지가 있고, 적발 시 <b>계정 이용 제한</b>이 될 수 있어요. 그래서 <b>반드시 봇 전용 부계정 1개</b>로만 돌리고, 본계정은 절대 쓰지 마세요. (부계정을 여러 개 만드는 건 아래 "자주 묻는 질문"에서 따로 설명 — 권장하지 않습니다)</div>
+  <table>
+    <tr><th>준비물</th><th>비용</th></tr>
+    <tr><td>안드로이드 공기계 (중고 갤럭시 등, Android 9+)</td><td>3~10만원</td></tr>
+    <tr><td>알뜰폰 유심 (봇 부계정 가입용)</td><td>월 0~5천원</td></tr>
+    <tr><td>상시 전원 + 와이파이</td><td>-</td></tr>
+  </table>
+  <ol class="steps">
+    <li>공기계에 <b>새 유심</b> 꽂고 카톡 <b>새 계정(부계정)</b> 가입.</li>
+    <li>본계정으로 만든 오픈채팅방(4번)에 <b>부계정을 초대 → 부방장</b> 지정.</li>
+    <li>공기계에 <b>메신저봇R(MessengerBot R)</b> 설치 → 실행 → <b>알림 접근 권한</b> 허용.</li>
+    <li>새 스크립트 만들고 <b>kakao_bot/dealbot.js</b> 내용을 붙여넣기. 위쪽 3줄만 수정:
+      <pre>FEED_URL = "https://내아이디.github.io/kkultem/feed.json"
+ROOM = "꿀템 리스트 🍯 실시간 특가방"   // 방 이름과 정확히 일치
+INTERVAL_MIN = 5</pre>
+      → 컴파일 → 스위치 ON.</li>
+    <li>공기계에서 그 방 <b>알림 켜기</b>. (봇은 알림을 받아야 그 방에 글을 올릴 수 있어요) 방에 아무 메시지나 하나 올려 첫 알림을 받게 합니다.</li>
+    <li>설정 → 배터리 → 카카오톡·메신저봇R을 <b>절전 예외</b>로. (화면 꺼져도 돌게)</li>
+    <li>테스트: 방에 <code>/특가</code> 입력 → 봇이 최신 꿀템 리스트로 답하면 성공. 이후 GitHub이 새 특가를 올리면 <b>5분 내 방에 자동 전송</b>됩니다.</li>
+  </ol>
+  <div class="box tip"><b>리스크 더 줄이기(권장)</b> 카톡방에 쿠팡 링크를 직접 올리는 대신 <b>랜딩페이지 링크</b>(<code>github.io/kkultem</code>)를 올리는 방식이 안전합니다. 쿠팡이 메신저 직접 공유를 제재한 사례가 있어서요. 방이 커지면 dealbot.js에서 <code>it.kakao_text</code> 대신 랜딩 링크를 보내도록 바꾸세요.</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="n">7</span> 계속 잘 돌리기</h2>
+  <div class="meta">중요 · 이걸 안 하면 어느 날 멈춥니다</div>
+  <h3>🔑 스레드 토큰 50일마다 갱신</h3>
+  <p>스레드 토큰은 60일 지나면 만료돼 자동게시가 멈춥니다. <b>휴대폰 캘린더에 50일마다 반복 알림</b>을 걸어두고, 그날 컴퓨터에서:</p>
+  <pre>python src/post_threads.py refresh</pre>
+  <p>나온 새 토큰을 GitHub <b>Secrets의 THREADS_ACCESS_TOKEN에 덮어쓰기</b> 하면 60일 연장됩니다.</p>
+
+  <h3>✅ 규정 체크리스트 (어기면 정산 제외·계정 정지)</h3>
+  <ul class="chk">
+    <li><b>대가성 문구 필수</b> — 모든 글 첫 줄 <code>#광고</code> + 댓글/카톡에 "쿠팡 파트너스 활동으로 수수료를 제공받습니다" (코드가 자동으로 넣어줍니다)</li>
+    <li><b>자가구매 금지</b> — 내 링크로 내가 사면 <b>즉시 정지</b>. 가족·지인 부탁도 위험.</li>
+    <li><b>허위·과장 금지</b> — "최저가", "마지막 수량" 등 확인 안 된 표현 쓰지 않기 (코드가 자동 배제).</li>
+    <li><b>도배 금지</b> — 스레드 하루 3~6개, 카톡 하루 3~6회가 적정. 많이 올린다고 잘 팔리지 않고 방만 나갑니다.</li>
+    <li><b>봇은 부계정으로만</b> — 본계정 사용 금지.</li>
+  </ul>
+
+  <h3>📈 성과 확인 (쿠팡 최종승인 후)</h3>
+  <pre>python -c "from src.coupang_api import CoupangPartners as C; print(C().report('commission','20260801','20260808'))"</pre>
+  <p>어떤 상품·시간대가 돈이 되는지 보고 글 문구와 올리는 시간을 조정하세요.</p>
+</section>
+
+<div class="box info" style="margin-top:26px">
+<b>❓ "부계정 여러 개를 컴퓨터에서 한 번에" — 이건 권장하지 않습니다</b>
+결론부터: <b>계정 하나면 오픈채팅방을 여러 개 동시에 운영할 수 있어요.</b> 방을 늘리려고 계정을 여러 개 만들 필요가 없습니다. 카톡 계정을 대량으로 만들어 PC에서 동시에 돌리는 건 카카오가 <b>가장 적극적으로 잡아내는 패턴</b>이라(기기·행동 패턴 감지) 며칠 만에 <b>전 계정이 한꺼번에 정지</b>되기 쉽습니다. 번호도 계정당 하나씩 필요해서 배보다 배꼽이 큽니다. 진짜로 더 많은 사람에게 보내고 싶다면 아래 <b>합법적인 확장</b>이 훨씬 안전하고 효과적입니다:
+<ul class="chk" style="margin-top:8px">
+<li><b>봇 계정 1개 + 방 여러 개</b> — 한 계정이 육아방/캠핑방/먹거리방을 다 맡을 수 있어요. subId로 방별 수익도 추적됩니다.</li>
+<li><b>카카오톡 채널(공식)</b> — 친구톡/알림톡으로 <b>정식 대량 발송</b>. 건당 약 15원 유료지만 <b>정지 걱정이 없는</b> 공식 푸시입니다. 규모가 커지면 이걸로 가는 게 정석이에요.</li>
+<li><b>스레드 콘텐츠로 유입 키우기</b> — 가짜 계정보다, 좋은 특가 글로 진짜 방 인원을 늘리는 게 결국 수익이 큽니다.</li>
+</ul>
+</div>
+
+<div class="foot">🐝 막히는 단계가 있으면 그 번호를 알려주세요. 그 부분만 더 잘게 쪼개서 알려드릴게요.<br>이 페이지는 쿠팡 파트너스 활동 관련 정보이며, 링크를 통한 구매 시 수수료가 발생할 수 있습니다.</div>
+</div>
+</body>
+</html>

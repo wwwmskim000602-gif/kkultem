@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>꿀템 리스트 🍯 오늘의 특가</title>
+<style>
+  :root { --honey:#F5A623; --dark:#2B2118; --bg:#FFF9EE; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif; background:var(--bg); color:var(--dark); }
+  .wrap { max-width:520px; margin:0 auto; padding:20px 16px 60px; }
+  header { text-align:center; padding:24px 0 8px; }
+  header h1 { font-size:26px; }
+  header p { color:#8a7a63; font-size:13px; margin-top:6px; }
+  .disclosure { background:#FFF1D6; border:1px solid #F0D9A8; border-radius:10px;
+    font-size:12px; color:#7a6a4f; padding:10px 12px; margin:14px 0 18px; line-height:1.5; }
+  .card { background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(43,33,24,.07);
+    padding:16px; margin-bottom:12px; }
+  .vendor { display:inline-block; font-size:11px; font-weight:700; padding:3px 8px;
+    border-radius:20px; background:var(--honey); color:#fff; margin-bottom:8px; }
+  .vendor.toss { background:#3182F6; }
+  .title { font-size:15px; font-weight:700; line-height:1.4; }
+  .price { font-size:18px; font-weight:800; color:#E5590F; margin:8px 0 2px; }
+  .ship { font-size:12px; color:#8a7a63; }
+  .btn { display:block; text-align:center; margin-top:12px; padding:12px;
+    border-radius:10px; background:var(--dark); color:#fff; text-decoration:none;
+    font-weight:700; font-size:14px; }
+  .openchat { display:block; text-align:center; margin:22px 0; padding:14px;
+    border-radius:12px; background:#FEE500; color:#191919; text-decoration:none;
+    font-weight:800; font-size:15px; }
+  .updated { text-align:center; font-size:11px; color:#b3a58c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🍯 꿀템 리스트</h1>
+    <p>진짜 특가만 골라 담는 실시간 꿀템 모음</p>
+  </header>
+
+  <a class="openchat" href="https://open.kakao.com/o/g1IFoUHi" target="_blank">
+    💬 실시간 특가 알림 카톡방 입장하기
+  </a>
+
+  <div class="disclosure">
+    이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    일부 상품은 판매처 제휴 링크가 포함될 수 있습니다.
+  </div>
+
+  <div id="deals">불러오는 중…</div>
+  <p class="updated" id="updated"></p>
+</div>
+
+<script>
+fetch('./feed.json?t=' + Date.now())
+  .then(r => r.json())
+  .then(feed => {
+    const box = document.getElementById('deals');
+    box.innerHTML = '';
+    (feed.items || []).slice(0, 20).forEach(it => {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML =
+        '<span class="vendor ' + (it.vendor === '토스쇼핑' ? 'toss' : '') + '">' + it.vendor + '</span>' +
+        '<div class="title">' + it.title + '</div>' +
+        '<div class="price">' + it.price + '</div>' +
+        '<div class="ship">' + it.shipping + '</div>' +
+        '<a class="btn" href="' + it.link + '" target="_blank" rel="noopener">최저가 보러가기 →</a>';
+      box.appendChild(el);
+    });
+    if (feed.updated) {
+      document.getElementById('updated').textContent =
+        '마지막 업데이트: ' + new Date(feed.updated * 1000).toLocaleString('ko-KR');
+    }
+  })
+  .catch(() => document.getElementById('deals').textContent = '특가를 불러오지 못했어요.');
+</script>
+</body>
+</html>
